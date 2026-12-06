@@ -6,12 +6,12 @@ public class PremiumService extends Service {
 
     @Override
     public double computeAddOns(){
-        return (baseFee() * 0.15) + 100;
+        return (getBaseFee() * 0.15) + 100;
     }
 
     @Override
     public double computeFee(){
-        return baseFee() + computeAddOns();
+        return getBaseFee() + computeAddOns();
     }
 
     @Override
