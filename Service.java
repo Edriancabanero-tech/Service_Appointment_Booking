@@ -14,26 +14,26 @@ public abstract class Service {
     public String getCode() { 
         return code; 
     }
-
+        
     public String getName() { 
         return name; 
     }
 
     public double getBaseFee() { 
-        return baseFee;
+        return baseFee; 
     }
-    
+
     public int getDuration() { 
         return duration;
     }
-    
+
     public abstract double computeFee();
 
     public abstract double computeAddOns();
 
-    public abstract String getType();
-
     public abstract String addOnDescription();
+
+    public abstract String getType();
 
     public void displayInfo() {
         System.out.println("Service Code: " + code);
