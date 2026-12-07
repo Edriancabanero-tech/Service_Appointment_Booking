@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Main {
+public class AppoinmentApp {
     private static Scanner input = new Scanner(System.in);
     private static Service[] services = new Service[4];
     private static DaySchedule schedule;
