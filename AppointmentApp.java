@@ -54,5 +54,17 @@ public class AppoinmentApp {
         slots[5] = new TimeSlot("3:00 PM");
         schedule = new DaySchedule(slots);
     }
+
+    public static void printSummary(String customer, Service service, TimeSlot slot){
+        System.out.println("\n =====APPOINTMENT SUMMARY =====");
+        System.out.println("Customer:" + customer);
+        System.out.println("Service: " + service.getName());
+        System.out.println("Time: " + getTime());
+        System.out.println("----------------------")
+        System.out.println("Base fee: PHP %.2f%n",service.getBaseFee());
+        System.out.println("Add-ons : PHP %.2f(%s)%n ",service.computeAddOns(),service.computeAddOnsDescription());
+        System.out.println("TOTAL: PHP %.2f%n",service.computeFee());
+        System.out.println("===============================");
+    }
 }
 
