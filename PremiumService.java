@@ -16,7 +16,7 @@ public class PremiumService extends Service {
 
     @Override
     public String addOnDescription(){
-        return "%15 premium + priority fee";
+        return "15% premium + PHP 100 priority fee";
     }
 
     @Override 

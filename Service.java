@@ -40,7 +40,7 @@ public abstract class Service {
         System.out.println("Service Name: " + name);
         System.out.println("Type: " + getType());
         System.out.println("Duration: " + duration + " minutes");
-        System.out.println("Total Fee: $" + computeFee());
+        System.out.println("Total Fee: PHP " + computeFee());
         System.out.println();
     }
 }
