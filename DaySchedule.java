@@ -20,7 +20,7 @@ private TimeSlot[] slots;
 
     public void displaySlots(){
         for(int i = 0; i < slots.length; i++){
-            System.out.println((i + 1) + "." + slots[i].getTime() + " - " + slots[i].getStatus());
+            System.out.println((i + 1) + ". " + slots[i].getTime() + " - " + slots[i].getStatus());
         }
 
     }
