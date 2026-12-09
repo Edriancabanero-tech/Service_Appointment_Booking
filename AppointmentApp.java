@@ -67,53 +67,92 @@ public class AppointmentApp {
 
     private static void bookAppointment(Schedulable scheduler) {
 
+        Service chosen = null;
+        while(chosen == null) {
+
         System.out.print("\nEnter service code: ");
         String code = input.nextLine().trim();
-        Service chosen = findService(code);
+        chosen = findService(code);
 
             if(chosen == null){
                 System.out.println("Service code not found. Nothing booked.");
-                return;
             }
+        }
 
-        int slotNumber = readInt("Enter slot number: (1-" + schedule.getSlotcount() + "): ");
+       int slotNumber = 0;
+       boolean slotOk = false;
+       while(!slotOk){
+        slotNumber = readInt("Enter slot number: (1-" + schedule.getSlotcount() + "): ");
             if(!schedule.isValidSlot(slotNumber)){
                 System.out.println("Slot does not exist. Nothing was booked.");
-                return;
+                
             }
-            if(schedule.getSlot(slotNumber).isTaken()){
+            else if(schedule.getSlot(slotNumber).isTaken()){
                 System.out.println("That slot is already taken. Nothing was booked.");
-                return;
+                
+            }else{
+                slotOk = true;
             }
-
-        System.out.print("Enter customer name: ");
-        String name = input.nextLine().trim();
+       }
+       
+        String name = "";
+        boolean nameOk = false;
+        while(!nameOk){
+            System.out.print("Enter customer name: ");
+            name = input.nextLine().trim();
 
             if(name.isEmpty()){
                 System.out.println("Name cannot be empty. Nothing was booked.");
                 return;
+            }else if(!isLetterOnly(name)){
+                System.out.println("Booking failed. Name must be letters only (no numbers or symbols). Please try again.");
+            }else{
+                nameOk = true;
             }
 
-            if(scheduler.book(slotNumber, name, chosen)){
+        }
+
+        if(scheduler.book(slotNumber, name, chosen)){
                 System.out.println("\nAppointment booked. Updated slots.");
                 schedule.displaySlots();
                 printSummary(name, chosen, schedule.getSlot(slotNumber));
             }else{
                 System.out.println("Booking fail");
             }
+        
     }
 
-      private static void cancelAppointment(Schedulable scheduler) {
-        int slotNumber = readInt("Enter slot number to cancel (1-" + schedule.getSlotcount() + "): ");
+    private static void cancelAppointment(Schedulable scheduler) {
 
-        if (!schedule.isValidSlot(slotNumber)) {
-            System.out.println("Slot does not exist. Nothing was cancelled.");
+        boolean hasAppointment = false;
+        for(int i = 1; i <= schedule.getSlotcount(); i++){
+            if(schedule.getSlot(i).isTaken()){
+                hasAppointment = true;
+            }
+        }
+
+        if(!hasAppointment){
+            System.out.println("\nThere are no appointments to cancel");
             return;
         }
-        if (!schedule.getSlot(slotNumber).isTaken()) {
-            System.out.println("That slot has no appointment. Nothing was cancelled.");
-            return;
+
+        System.out.println("\n----Current Time Slot----");
+        schedule.displaySlots();
+
+        int slotNumber = 0;
+        boolean slotOk = false;
+        while(!slotOk){
+            slotNumber = readInt("Enter slot number to cancel (1-" + schedule.getSlotcount() + "): ");
+
+            if (!schedule.isValidSlot(slotNumber)) {
+                System.out.println("Slot does not exist. Nothing was cancelled."); 
+            }else if (!schedule.getSlot(slotNumber).isTaken()) {
+                System.out.println("That slot has no appointment. Nothing was cancelled.");
+            }else{
+                slotOk = true;
+            }
         }
+        
 
         if (scheduler.cancel(slotNumber)) {
             System.out.println("\nAppointment cancelled. Updated slots:");
@@ -121,6 +160,16 @@ public class AppointmentApp {
         } else {
             System.out.println("Cancel failed.");
         }
+    }
+
+    private static boolean isLetterOnly(String name){
+        for(int i = 0; i < name.length(); i++){
+            char c = name.charAt(i);
+            if(!Character.isLetter(c) && c != ' '){
+                return false;
+            }
+        }
+        return true;
     }
 
     private static Service findService(String code){
